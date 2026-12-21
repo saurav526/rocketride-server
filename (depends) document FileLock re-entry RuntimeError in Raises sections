@@ -1,0 +1,29 @@
+[1mdiff --git a/packages/rocketlib/lib/depends.py b/packages/rocketlib/lib/depends.py[m
+[1mindex 3557c6ee8..4eb8a8af0 100644[m
+[1m--- a/packages/rocketlib/lib/depends.py[m
+[1m+++ b/packages/rocketlib/lib/depends.py[m
+[36m@@ -1549,6 +1549,8 @@[m [mdef ensure_constraints(requirements: Optional[str] = None) -> str:[m
+             it was read (another run replacing that node). Either way, and for a conflict[m
+             too, the cached combined, overrides and constraints files are left[m
+             as they were.[m
+[32m+[m[32m        RuntimeError: This thread holds the engine's install.lock already (``FileLock``); a holder calls[m
+[32m+[m[32m            ``_ensure_constraints``.[m
+         OSError: The engine's install.lock cannot be opened or locked (``FileLock``).[m
+     """[m
+     if _env_dir is not None:[m
+[36m@@ -2812,6 +2814,7 @@[m [mdef depends(requirements: Optional[str] = None, shared: bool = False):[m
+     Raises:[m
+         RuntimeError: ``shared`` and the file does not resolve under the[m
+             engine's versions; the message carries the resolver's.[m
+[32m+[m[32m        RuntimeError: This thread holds the engine's install.lock already (``FileLock``).[m
+         OSError: The engine's install.lock cannot be opened or locked (``FileLock``).[m
+     """[m
+     debug(f'depends({requirements})')[m
+[36m@@ -2939,6 +2942,7 @@[m [mdef install_nodes() -> None:[m
+         RequirementsConflict: The nodes resolve neither under the base nor with it, and a node was named.[m
+         RuntimeError: No environment is set, a compile failed and no node could be named, an exclude[m
+             hook refused, or the install failed.[m
+[32m+[m[32m        RuntimeError: This thread holds the engine's install.lock already (``FileLock``).[m
+         OSError: The engine's install.lock cannot be opened or locked (``FileLock``).[m
+     """[m
+     target = target_dir()[m
